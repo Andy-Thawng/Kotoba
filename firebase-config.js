@@ -1,5 +1,3 @@
-// Replace this object with the firebaseConfig from Firebase Console > Project settings > Your apps.
-// Firebase web configuration is public by design. Never put a service account private key here.
 window.KOTOBA_FIREBASE_CONFIG = {
   apiKey: "AIzaSyDZ_fJjFvW7Ea7lcN_uPD0TOQI_zhyRMxo",
   authDomain: "kotoba-2.firebaseapp.com",
