@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/devices/{deviceId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['progress', 'history', 'rev', 'importedGuest'])
+        && request.resource.data.progress is map
+        && request.resource.data.history is map
+        && request.resource.data.rev is int
+        && request.resource.data.rev >= 0
+        && request.resource.data.importedGuest is bool;
+    }
+  }
+}
