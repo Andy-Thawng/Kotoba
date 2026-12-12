@@ -1,11 +1,39 @@
-const CACHE='kotoba-indigo-v5.9-jlpt-readiness';
+// Kotoba 6.0: offline shell and pinned public SDKs only. Never cache auth/AI/database responses.
+const CACHE='kotoba-indigo-v6.0-complete';
 const FILES=['./','./index.html','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install', e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kotoba-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+const SDK='https://www.gstatic.com/firebasejs/11.10.0/';
+const SDK_NAMES=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];
+const isSDK=u=>u.origin==='https://www.gstatic.com'&&SDK_NAMES.some(n=>u.pathname==='/firebasejs/11.10.0/'+n);
+const scoped=url=>new URL(url,self.registration.scope);
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  const c=await caches.open(CACHE);
+  // Do not activate an incomplete shell; keep the old worker if any mandatory asset fails.
+  await c.addAll(FILES.map(f=>new Request(scoped(f),{cache:'reload'})));
+  // Retain already downloaded SDKs across app upgrades. Optional fetch failure is harmless.
+  const old=(await caches.keys()).filter(k=>k.startsWith('kotoba-')&&k!==CACHE);
+  await Promise.allSettled(SDK_NAMES.map(async name=>{
+    const url=SDK+name;
+    for(const k of old){const response=await (await caches.open(k)).match(url);if(response&&(response.ok||response.type==='opaque')){await c.put(url,response);return;}}
+    const response=await timedFetch(new Request(url,{mode:'no-cors',cache:'reload'}),6000);
+    if(response.ok||response.type==='opaque')await c.put(url,response);
+  }));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  await Promise.all((await caches.keys()).filter(k=>k.startsWith('kotoba-')&&k!==CACHE).map(k=>caches.delete(k)));
+  await self.clients.claim();
+})()));
+async function timedFetch(request,ms){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);try{return await fetch(request,{signal:controller.signal})}finally{clearTimeout(timer)}}
+async function safePut(c,r,response){try{await c.put(r,response.clone())}catch(err){console.warn('Kotoba cache write failed',err)}}
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
-  const sdk=u.origin==='https://www.gstatic.com'&&u.pathname.startsWith('/firebasejs/11.10.0/')&&u.pathname.endsWith('.js');
-  const local=u.origin===self.location.origin&&u.href.startsWith(self.registration.scope)&& (r.mode==='navigate'||FILES.some(f=>new URL(f,self.registration.scope).pathname===u.pathname));
+  const sdk=isSDK(u),local=u.origin===self.location.origin&&u.href.startsWith(self.registration.scope)&&(r.mode==='navigate'||FILES.some(f=>scoped(f).pathname===u.pathname));
   if(!sdk&&!local)return;
-  e.respondWith((async()=>{const c=await caches.open(CACHE);if(sdk){const old=await c.match(r);if(old)return old;}try{const response=await fetch(r);if(response.ok||response.type==='opaque')await c.put(r,response.clone());return response;}catch(err){const cached=await c.match(r,{ignoreSearch:true});if(cached)return cached;if(r.mode==='navigate')return await c.match(new URL('./index.html',self.registration.scope));throw err;}})());
+  e.respondWith((async()=>{
+    const c=await caches.open(CACHE);
+    const cached=await c.match(r,{ignoreSearch:true})||(local&&r.mode==='navigate'?await c.match(scoped('./index.html')):undefined);
+    if(sdk&&cached)return cached;
+    try{const response=await timedFetch(r,local?5000:10000);if(response.ok||response.type==='opaque'){await safePut(c,r,response);return response}if(response.status>=500&&cached)return cached;return response}
+    catch(err){if(cached)return cached;return Response.error()}
+  })());
 });
