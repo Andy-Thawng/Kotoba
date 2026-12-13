@@ -1,5 +1,5 @@
-// Kotoba 6.5: offline shell and pinned public SDKs only. Never cache auth/AI/database responses.
-const CACHE='kotoba-indigo-v6.5-exam-review';
+// Kotoba 6.5.1: offline shell and pinned public SDKs only. Never cache auth/AI/database responses.
+const CACHE='kotoba-indigo-v6.5.1-reset';
 const FILES=['./','./index.html','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const SDK='https://www.gstatic.com/firebasejs/11.10.0/';
 const SDK_NAMES=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];
