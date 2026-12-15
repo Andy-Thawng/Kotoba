@@ -1,5 +1,5 @@
-// Kotoba 7.5.6: offline shell and pinned public SDKs only. Never cache auth/AI/database responses.
-const CACHE='kotoba-indigo-v7.5.6-brand-consistency';
+// Andō 7.5.7: offline shell and pinned public SDKs only. Never cache auth/AI/database responses.
+const CACHE='kotoba-indigo-v7.5.7-ando-identity';
 const FILES=['./','./index.html','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./koto-mascot.webp','./koto-landscape.webp'];
 const SDK='https://www.gstatic.com/firebasejs/11.10.0/';
 const SDK_NAMES=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];
@@ -24,7 +24,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
   await self.clients.claim();
 })()));
 async function timedFetch(request,ms){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);try{return await fetch(request,{signal:controller.signal})}finally{clearTimeout(timer)}}
-async function safePut(c,r,response){try{await c.put(r,response.clone())}catch(err){console.warn('Kotoba cache write failed',err)}}
+async function safePut(c,r,response){try{await c.put(r,response.clone())}catch(err){console.warn('Andō cache write failed',err)}}
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
   const sdk=isSDK(u),local=u.origin===self.location.origin&&u.href.startsWith(self.registration.scope)&&(r.mode==='navigate'||FILES.some(f=>scoped(f).pathname===u.pathname));
