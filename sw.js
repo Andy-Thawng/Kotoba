@@ -1,5 +1,5 @@
-// Andō 7.6.5: offline shell and pinned public SDKs only. Never cache auth/AI/database responses.
-const CACHE='kotoba-indigo-v7.6.5-grammar-consolidation';
+// Andō 7.6.6: offline shell and pinned public SDKs only. Never cache auth/AI/database responses.
+const CACHE='kotoba-indigo-v7.6.6-grammar-consolidation';
 const FILES=['./','./index.html','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./koto-mascot.webp'];
 const SDK='https://www.gstatic.com/firebasejs/11.10.0/';
 const SDK_NAMES=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];
