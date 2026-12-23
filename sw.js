@@ -1,5 +1,5 @@
-// Andō 7.10.0: offline shell and pinned public SDKs only. Never cache auth/AI/database responses.
-const CACHE='kotoba-electric-v7.10.0';
+// Andō 7.10.1: offline shell and pinned public SDKs only. Never cache auth/AI/database responses.
+const CACHE='kotoba-electric-v7.10.1';
 const FILES=['./','./index.html','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./koto-mascot.webp','./emerald-192.png','./emerald-mascot.webp','./indigo-192.png','./indigo-mascot.webp'];
 const SDK='https://www.gstatic.com/firebasejs/11.10.0/';
 const SDK_NAMES=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];
