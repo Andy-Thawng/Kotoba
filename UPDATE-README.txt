@@ -1,26 +1,37 @@
-ANDŌ v7.14.3 — Refined Ember Theme
-Update from v7.14.2
+ANDŌ v7.15.0 — Simplification & Stabilisation
+Update from v7.14.3
 
 1. Export a progress backup and sync your account.
-2. Extract the ZIP. Replace ONLY index.html and sw.js together in the root
-   of the existing Kotoba GitHub Pages repository.
-3. Keep firebase-config.js, manifest.webmanifest, icons, mascot assets and
-   all remaining deployment files untouched.
-4. Refresh online on your laptop and iPhone. Close and reopen the installed
-   PWA if necessary until Settings reports v7.14.3.
-5. If necessary, select Ember in Settings. Your previously selected palette
-   is preserved. Do not reset progress or reimport audio.
+2. Extract this ZIP. Replace ONLY index.html and sw.js together in the
+   root of your existing Kotoba GitHub Pages repository.
+3. Keep firebase-config.js, manifest.webmanifest, icons, mascot assets
+   and all other deployment files untouched.
+4. Refresh online on your laptop and iPhone. Close and reopen the
+   installed PWA if necessary until Settings reports v7.15.0.
+5. Do not reset progress or reimport recordings.
 
 Changes:
-- Neutral soft grey background (#F5F5F5), white cards, header and navigation.
-- Neutral grey borders, secondary surfaces and progress tracks.
-- Soft coral selection highlights; existing orange, charcoal, logo and
-  accent colors preserved. Mobile and desktop navigation use the neutral
-  surfaces; the Violet Eclipse desktop navigation stays dark.
-- No layout changes, no changes to other palettes or study functionality.
-- Exact source comparison: JS identical except app version; service worker
-  identical except cache version. No changes to learning records or audio.
+- Retired the duplicate Notebook practice session and its Resume entry.
+  Bookmarks remain a saved collection. Mistake history remains readable,
+  with existing manual resolve/reopen/remove controls and saved answers.
+- Review → Review mode → Items with mistakes uses the existing review
+  engine, including subject/lesson/unit filters. It includes only learned
+  canonical items linked to unresolved records. Unlearned items and old
+  exam mistakes without a reliable learning ID remain in history; they
+  are not silently marked learned or resolved. A related question is not
+  necessarily the identical missed question.
+- Existing learned progress, review schedules, history, saved bookmarks,
+  original mistake records, prior Notebook checkpoints and audio catalog
+  are retained. Archived Notebook checkpoints no longer appear in Resume.
+- Compact pronunciation controls: tap to play, tap again to stop. Changing
+  clips stops the previous one. No routine playing/finished speech-source
+  text overlaps cards. Audio failures use an inline retry message.
+  Long reading audio retains extended playback controls. Settings retains
+  audio diagnostics. The recording engine and imported clips are unchanged.
+- No change to lesson content, palettes, mascot, written mock exam format
+  or cloud schemas.
 
-Validation: source and syntax checks, color contrast for key text pairs,
-simulated UI and stored-state upgrade tests. No actual iPhone/browser
-screenshot or physical playback verification was performed.
+Validation: actual JavaScript application executed in a Node VM with a
+simulated DOM, browser speech and recorded audio APIs; source comparison
+and regression tests. A physical iPhone/Safari and audio playback test
+was not performed. See the optional checks archive for evidence.
